@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste Validador de Senha (Node.js)</title>
+    <style>
+        body { font-family: sans-serif; margin: 20px; background-color: #f4f4f4; }
+        input { font-size: 1.1em; padding: 8px; }
+        button { font-size: 1.1em; padding: 8px; }
+        pre { background-color: #eee; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Missão 9: Teste do Validador (Node.js)</h1>
+
+    <label for="senha">Digite a senha para testar:</label>
+    <br><br>
+    <input type="text" id="senha" placeholder="Digite a senha...">
+    <button id="validarBtn">Validar</button>
+
+    <h2>Resultado:</h2>
+    <pre id="resultado">
+        (Aguardando teste...)
+    </pre>
+
+    <script>
+        const input = document.getElementById('senha');
+        const button = document.getElementById('validarBtn');
+        const resultadoEl = document.getElementById('resultado');
+
+        button.addEventListener('click', async () => {
+            const senhaParaTestar = input.value;
+
+            // O frontend não muda NADA. 
+            // Ele só chama o endpoint /validar-senha
+            const response = await fetch('/validar-senha', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ "senha": senhaParaTestar })
+            });
+
+            const data = await response.json();
+            resultadoEl.textContent = JSON.stringify(data, null, 2);
+        });
+    </script>
+</body>
+</html>
